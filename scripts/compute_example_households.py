@@ -268,7 +268,6 @@ def build_household(profile: dict, with_axes: bool = False) -> dict:
                     "max": axis_max,
                     "count": 201,
                     "period": year,
-                    "target": "person",
                 }
             ]
         ]

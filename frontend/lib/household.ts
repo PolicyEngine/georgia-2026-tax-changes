@@ -117,7 +117,6 @@ export function buildHouseholdSituation(
           max: axisMax,
           count: Math.min(4001, Math.max(501, Math.floor(axisMax / 500))),
           period: yearStr,
-          target: "person",
         },
       ],
     ],

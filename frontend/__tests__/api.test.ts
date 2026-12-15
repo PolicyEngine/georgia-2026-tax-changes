@@ -467,3 +467,17 @@ describe("shouldRetryHouseholdCalculation", () => {
     expect(shouldRetryHouseholdCalculation(0, asksForLonger)).toBe(false);
   });
 });
+
+describe("buildHouseholdSituation", () => {
+  it("puts only the fields API v2 accepts on the income axis", () => {
+    const { axes } = buildHouseholdSituation(householdRequest) as {
+      axes: Record<string, unknown>[][];
+    };
+
+    // API v2 refuses the whole household when an axis has any other field.
+    const acceptedFields = ["name", "count", "min", "max", "period", "index"];
+    const axisFields = axes.flat().flatMap((axis) => Object.keys(axis));
+    expect(axisFields).toContain("name");
+    expect(axisFields.filter((field) => !acceptedFields.includes(field))).toEqual([]);
+  });
+});
